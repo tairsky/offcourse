@@ -32,34 +32,33 @@
   <div>
     <section class="panel" id="p-over">
       <h2>Обзор</h2>
-      <div class="card hot"><h3>Профессия</h3>
-        <p><b><span class="todo">[профессия, например Сантехник]</span></b>, модуль <span class="todo">[N из M]</span></p>
-        <div class="prog" aria-hidden="true"><i style="width:20%"></i></div>
-        <a class="btn" href="lesson.html">Продолжить занятие</a></div>
-      <div class="card"><h3>Навык</h3>
-        <p><b>Поменять сифон на кухне</b>, пройдено шагов <span class="todo">[X из Y]</span></p>
-        <div class="prog" aria-hidden="true"><i style="width:40%"></i></div>
-        <a class="btn line" href="lesson.html">Открыть</a></div>
-      <p class="note"><span class="todo">[прогресс пока не берётся с сервера]</span></p>
+      <div class="card hot" id="c-prof"><h3>Профессия</h3>
+        <p id="t-prof">Профессия пока не выбрана.</p>
+        <div class="prog" aria-hidden="true"><i id="b-prof" style="width:0%"></i></div>
+        <a class="btn" id="a-prof" href="lesson.html">Продолжить занятие</a></div>
+      <div class="card" id="c-skill"><h3>Навык</h3>
+        <p id="t-skill">Навык пока не выбран.</p>
+        <div class="prog" aria-hidden="true"><i id="b-skill" style="width:0%"></i></div>
+        <a class="btn line" id="a-skill" href="lesson.html">Открыть</a></div>
     </section>
 
     <section class="panel hidden" id="p-prof">
       <h2>Профиль</h2>
-      <form class="form2" novalidate>
-        <label class="field wide"><span>Имя</span><input type="text" autocomplete="name"></label>
-        <label class="field"><span>Телефон</span><input type="tel" autocomplete="tel" placeholder="+7"></label>
-        <label class="field"><span>Электронная почта</span><input type="email" autocomplete="email"></label>
+      <form class="form2" id="f-prof" novalidate>
+        <label class="field wide"><span>Имя</span><input type="text" name="name" autocomplete="name"></label>
+        <label class="field"><span>Телефон</span><input type="tel" name="phone" autocomplete="tel" placeholder="+7"></label>
+        <label class="field"><span>Электронная почта</span><input type="email" name="email" autocomplete="email"></label>
         <div class="wide"><button class="btn" type="submit">Сохранить</button>
-        <p class="note"><span class="todo">[сохранение пока не подключено к серверу]</span></p></div>
+        <p class="note" id="m-prof" role="alert"></p></div>
       </form>
     </section>
 
     <section class="panel hidden" id="p-tar">
       <h2>Тариф</h2>
       <div class="card"><dl class="kv">
-        <dt>Тариф</dt><dd><span class="todo">[название тарифа]</span></dd>
-        <dt>Действует до</dt><dd><span class="todo">[дата]</span></dd>
-        <dt>Профессия</dt><dd><span class="todo">[профессия]</span></dd>
+        <dt>Тариф</dt><dd id="k-plan">Нет активного тарифа</dd>
+        <dt>Действует до</dt><dd id="k-until">—</dd>
+        <dt>Профессия</dt><dd id="k-prof">—</dd>
       </dl></div>
       <a class="btn line" href="pricing.html">Сменить тариф</a>
     </section>
@@ -67,16 +66,17 @@
     <section class="panel hidden" id="p-set">
       <h2>Настройки</h2>
       <div class="card"><h3>Уведомления</h3>
-        <label class="check"><input type="checkbox"> Напоминать о занятиях</label>
-        <label class="check"><input type="checkbox"> Присылать новости платформы</label></div>
+        <label class="check"><input type="checkbox" id="s-les"> Напоминать о занятиях</label>
+        <label class="check"><input type="checkbox" id="s-news"> Присылать новости платформы</label></div>
       <div class="card"><h3>Смена пароля</h3>
-        <form class="form2" novalidate>
-          <label class="field wide"><span>Текущий пароль</span><input type="password" autocomplete="current-password"></label>
-          <label class="field wide"><span>Новый пароль</span><input type="password" autocomplete="new-password"></label>
-          <div class="wide"><button class="btn" type="submit">Сменить пароль</button></div>
+        <form class="form2" id="f-pw" novalidate>
+          <label class="field wide"><span>Текущий пароль</span><input type="password" name="current" autocomplete="current-password"></label>
+          <label class="field wide"><span>Новый пароль</span><input type="password" name="next" autocomplete="new-password"></label>
+          <div class="wide"><button class="btn" type="submit">Сменить пароль</button>
+          <p class="note" id="m-pw" role="alert"></p></div>
         </form></div>
-      <a class="btn line" href="login.html">Выйти</a>
-      <p class="note"><span class="todo">[настройки пока не подключены к серверу]</span></p>
+      <a class="btn line" href="login.html" id="out">Выйти</a>
+      <p class="note" id="m-set" role="alert"></p>
     </section>
   </div>
 </div>
@@ -86,7 +86,70 @@ btns.forEach(function(b){b.addEventListener('click',function(){
   btns.forEach(function(x){x.removeAttribute('aria-current');document.getElementById(x.dataset.p).classList.add('hidden');});
   b.setAttribute('aria-current','page');document.getElementById(b.dataset.p).classList.remove('hidden');
 });});
-document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();});});
+function $(id){return document.getElementById(id);}
+function post(url,body){
+  return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(body||{})})
+    .then(function(r){return r.json().catch(function(){return{ok:false};}).then(function(d){d.status=r.status;return d;});});
+}
+var ERR={fields:'Проверьте поля: имя, телефон, почта.',exists:'Эта почта уже занята.',slow:'Слишком много попыток. Попробуйте позже.',current:'Текущий пароль неверный.',password:'Новый пароль: от 8 до 100 символов.',origin:'Запрос отклонён. Обновите страницу.'};
+function err(d){return ERR[d.error]||'Не удалось. Попробуйте ещё раз.';}
+function dateRu(v){var d=new Date(v);return isNaN(d)?String(v):d.toLocaleDateString('ru-RU');}
+function pick(user,kind){
+  var id=(user.current||{})[kind];
+  return id?user.progress.filter(function(x){return x.kind===kind&&x.id===id;})[0]:null;
+}
+function card(user,kind,t,b,a){
+  var r=pick(user,kind);
+  if(!r)return;
+  var n=r.done.length,tot=r.total||0;
+  $(t).textContent=r.title+(tot?', пройдено шагов '+n+' из '+tot:', пройдено шагов: '+n);
+  $(b).style.width=(tot?Math.min(100,Math.round(n/tot*100)):0)+'%';
+  $(a).href='lesson.html?kind='+kind+'&id='+encodeURIComponent(r.id);
+}
+function show(user){
+  card(user,'profession','t-prof','b-prof','a-prof');
+  card(user,'skill','t-skill','b-skill','a-skill');
+  var f=$('f-prof').elements;
+  f.name.value=user.name;f.phone.value=user.phone;f.email.value=user.email;
+  if(user.plan){$('k-plan').textContent=user.plan.name||'Активен';$('k-until').textContent=user.plan.until?dateRu(user.plan.until):'—';}
+  var pr=pick(user,'profession');$('k-prof').textContent=pr?pr.title:'—';
+  $('s-les').checked=!!user.settings.notifyLessons;
+  $('s-news').checked=!!user.settings.notifyNews;
+}
+fetch('/api/me',{credentials:'same-origin'}).then(function(r){
+  if(r.status===401){location.href='login.html';return null;}
+  return r.json();
+}).then(function(d){if(d&&d.ok)show(d.user);}).catch(function(){});
+
+$('f-prof').addEventListener('submit',function(e){
+  e.preventDefault();$('m-prof').textContent='';
+  var f=this.elements;
+  post('/api/profile',{name:f.name.value,phone:f.phone.value,email:f.email.value}).then(function(d){
+    if(d.ok){show(d.user);$('m-prof').textContent='Сохранено.';}
+    else if(d.status===401)location.href='login.html';
+    else $('m-prof').textContent=err(d);
+  }).catch(function(){$('m-prof').textContent='Нет связи с сервером.';});
+});
+function saveSettings(){
+  $('m-set').textContent='';
+  post('/api/settings',{notifyLessons:$('s-les').checked,notifyNews:$('s-news').checked}).then(function(d){
+    $('m-set').textContent=d.ok?'Сохранено.':err(d);
+  }).catch(function(){$('m-set').textContent='Нет связи с сервером.';});
+}
+$('s-les').addEventListener('change',saveSettings);
+$('s-news').addEventListener('change',saveSettings);
+$('f-pw').addEventListener('submit',function(e){
+  e.preventDefault();$('m-pw').textContent='';
+  var f=this.elements,form=this;
+  post('/api/password',{current:f.current.value,next:f.next.value}).then(function(d){
+    if(d.ok){form.reset();$('m-pw').textContent='Пароль изменён.';}
+    else $('m-pw').textContent=err(d);
+  }).catch(function(){$('m-pw').textContent='Нет связи с сервером.';});
+});
+$('out').addEventListener('click',function(e){
+  e.preventDefault();
+  post('/api/logout').then(function(){location.href='login.html';}).catch(function(){location.href='login.html';});
+});
 </script>
 </main><footer class="sitefoot">
   <div class="wrap">

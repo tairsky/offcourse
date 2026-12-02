@@ -28,12 +28,12 @@
     <button type="button" role="tab" id="tab-up" aria-selected="false">Регистрация</button>
   </div>
   <form id="form" novalidate>
-    <label class="field hidden" id="f-name"><span>Имя</span><input type="text" autocomplete="name"></label>
-    <label class="field hidden" id="f-phone"><span>Телефон</span><input type="tel" autocomplete="tel" placeholder="+7"></label>
-    <label class="field"><span>Почта</span><input type="email" autocomplete="email" required></label>
-    <label class="field"><span>Пароль</span><input type="password" autocomplete="current-password" required></label>
+    <label class="field hidden" id="f-name"><span>Имя</span><input type="text" name="name" autocomplete="name"></label>
+    <label class="field hidden" id="f-phone"><span>Телефон</span><input type="tel" name="phone" autocomplete="tel" placeholder="+7"></label>
+    <label class="field"><span>Почта</span><input type="email" name="email" autocomplete="email" required></label>
+    <label class="field"><span>Пароль</span><input type="password" name="password" autocomplete="current-password" required></label>
     <button class="btn" type="submit" id="go">Войти</button>
-    <p class="note"><span class="todo">[вход пока не подключён к серверу]</span></p>
+    <p class="note" id="msg" role="alert"></p>
   </form>
 </div>
 <script>
@@ -48,7 +48,40 @@ function mode(v){
 }
 document.getElementById('tab-in').onclick=function(){mode(false)};
 document.getElementById('tab-up').onclick=function(){mode(true)};
-document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();});
+var ERR={
+  credentials:'Неверная почта или пароль.',
+  slow:'Слишком много попыток. Попробуйте позже.',
+  name:'Введите имя.',
+  phone:'Проверьте телефон: 10–15 цифр.',
+  email:'Проверьте почту.',
+  password:'Пароль: от 8 до 100 символов.',
+  exists:'Эта почта уже зарегистрирована. Нажмите «Войти».',
+  origin:'Запрос отклонён. Обновите страницу.'
+};
+var form=document.getElementById('form'),msg=document.getElementById('msg'),go=document.getElementById('go');
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  msg.textContent='';
+  var f=form.elements;
+  var body={email:f.email.value,password:f.password.value};
+  if(up){body.name=f.name.value;body.phone=f.phone.value;}
+  go.disabled=true;
+  fetch(up?'/api/register':'/api/login',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    credentials:'same-origin',
+    body:JSON.stringify(body)
+  }).then(function(r){return r.json().catch(function(){return{ok:false}});})
+  .then(function(d){
+    if(d.ok){location.href='cabinet.html';return;}
+    msg.textContent=ERR[d.error]||'Не удалось. Попробуйте ещё раз.';
+    go.disabled=false;
+  }).catch(function(){
+    msg.textContent='Нет связи с сервером. Проверьте интернет.';
+    go.disabled=false;
+  });
+});
+fetch('/api/me',{credentials:'same-origin'}).then(function(r){if(r.ok)location.href='cabinet.html';}).catch(function(){});
 </script>
 </main><footer class="sitefoot">
   <div class="wrap">
