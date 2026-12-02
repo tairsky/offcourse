@@ -1,0 +1,10 @@
+# секреты и данные
+.env
+storage/
+node_modules/
+.DS_Store
+
+# служебное
+_to_delete/
+*.before_*
+*.zip

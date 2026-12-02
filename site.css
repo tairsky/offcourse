@@ -1,0 +1,136 @@
+/* Offcourse: общие стили. Направление «Цех» */
+:root{
+  --bg:#F4F3EE; --ink:#111; --muted:#3A3A36; --soft:#6B6A63;
+  --accent:#E4572E; --tile:#CFCCC0;
+  --head:'Oswald',Impact,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body)}
+a{color:var(--ink)}a:hover{color:var(--accent)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:0}
+.logo{font-family:var(--head);font-weight:700;font-size:30px;letter-spacing:.02em;text-transform:uppercase;text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:26px;font-size:15px;font-weight:600}
+.nav a{text-decoration:none}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:17px;padding:17px 28px;background:var(--ink);color:#fff}
+.btn:hover{color:#fff;background:var(--accent)}
+.btn.line{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:15px 26px}
+.btn.line:hover{color:#fff;background:var(--ink)}
+.btn.accent{background:var(--accent);padding:12px 22px;font-size:15px}
+.btn.accent:hover{background:var(--ink)}
+.hero{padding-top:56px}
+h1{margin:0;font-family:var(--head);font-weight:700;font-size:clamp(56px,11vw,132px);line-height:.95;text-transform:uppercase;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--accent)}
+.lead-row{margin-top:28px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
+.lead{margin:0;max-width:560px;font-size:20px;line-height:1.5;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.tiles{padding-top:48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{aspect-ratio:3/4;background:var(--tile) repeating-linear-gradient(135deg,rgba(17,17,17,.06) 0 2px,transparent 2px 12px);display:flex;align-items:flex-end;padding:16px;text-decoration:none}
+.tile span{font-family:var(--head);font-size:28px;font-weight:700;text-transform:uppercase;background:var(--bg);color:var(--ink);padding:6px 12px}
+.tile:hover span{background:var(--accent);color:#fff}
+.strip{margin-top:40px;background:var(--accent);color:#fff;padding:26px 30px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.strip b{font-family:var(--head);font-size:30px;font-weight:700;text-transform:uppercase}
+.strip p{margin:0;font-size:18px;font-weight:500}
+footer{padding-top:32px;padding-bottom:48px;font-size:13px;color:var(--soft)}
+@media (max-width:820px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 20px}}
+
+/* внутренние страницы */
+.page{padding-top:56px;padding-bottom:24px}
+.page h1{font-size:clamp(44px,8vw,88px)}
+.page h2{font-family:var(--head);font-weight:700;font-size:32px;text-transform:uppercase;margin:44px 0 12px}
+.page p,.page li{font-size:18px;line-height:1.6;color:var(--muted);max-width:720px}
+.page ul{padding-left:22px}
+.cards{margin-top:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:#fff;padding:28px;border-top:6px solid var(--ink)}
+.card.hot{border-top-color:var(--accent)}
+.card h3{font-family:var(--head);font-size:28px;text-transform:uppercase;margin:0 0 8px}
+.card .price{font-family:var(--head);font-size:44px;font-weight:700;margin:12px 0}
+.card p{margin:0 0 14px}
+.steps{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.todo{background:#FFE9A8;padding:2px 6px}
+.foot{display:flex;flex-wrap:wrap;gap:20px;padding-top:32px;padding-bottom:48px;font-size:14px;color:var(--soft)}
+@media (max-width:820px){.cards,.steps{grid-template-columns:1fr}}
+
+/* страница занятия */
+.crumbs{font-size:14px;color:var(--soft);margin-bottom:12px}
+.crumbs a{color:var(--soft)}
+.lesson h1{font-size:clamp(36px,6vw,64px)}
+.lesson-grid{margin-top:28px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start}
+.toc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.toc button{width:100%;text-align:left;font:600 15px var(--body);background:#fff;border:2px solid transparent;padding:12px 14px;cursor:pointer;color:var(--ink)}
+.toc button[aria-current="step"]{border-color:var(--accent)}
+.toc button.done::after{content:" ✓";color:var(--accent)}
+.bar{height:6px;background:#D8D6CC;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.video{aspect-ratio:16/9;width:100%;background:var(--tile) repeating-linear-gradient(135deg,rgba(17,17,17,.06) 0 2px,transparent 2px 12px);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:var(--muted)}
+.stepno{margin-top:22px;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+.lesson h2{font-size:30px;margin:6px 0 10px}
+.actions{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.btn:focus-visible,.toc button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.btn{border:0;cursor:pointer;font-family:var(--body)}
+button.btn.line{border:2px solid var(--ink)}
+button.btn[disabled]{opacity:.4;cursor:default}
+@media (max-width:820px){.lesson-grid{grid-template-columns:1fr}}
+
+/* вход и кабинет */
+.auth{max-width:460px}
+.tabs{display:flex;gap:8px;margin:24px 0 18px}
+.tabs button{flex:1;font:700 16px var(--body);padding:14px;background:transparent;border:2px solid var(--ink);cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.field{display:block;margin-bottom:16px}
+.field span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field input{width:100%;font:500 17px var(--body);padding:14px;border:2px solid var(--ink);background:#fff}
+.field input:focus-visible,.tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.hidden{display:none}
+.cab-grid{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.prog{height:8px;background:#D8D6CC;margin:12px 0}
+.prog i{display:block;height:100%;background:var(--accent)}
+.empty{background:#fff;padding:28px;border:2px dashed var(--tile)}
+@media (max-width:820px){.cab-grid{grid-template-columns:1fr}}
+
+/* главная: разделы */
+.sec{padding-top:80px}
+.sec h2{font-family:var(--head);font-weight:700;font-size:clamp(32px,5vw,52px);text-transform:uppercase;margin:0 0 12px;line-height:1.05}
+.sec .sub{margin:0 0 28px;max-width:640px;font-size:18px;line-height:1.55;color:var(--muted)}
+.tiles5{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.how div{background:#fff;padding:26px;border-top:6px solid var(--ink)}
+.how b{display:block;font-family:var(--head);font-size:44px;color:var(--accent);line-height:1}
+.how h3{font-family:var(--head);font-size:26px;text-transform:uppercase;margin:10px 0 8px}
+.how p{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.path{background:#fff;padding:30px}
+.path h3{font-family:var(--head);font-size:30px;text-transform:uppercase;margin:0 0 10px}
+.path p{margin:0 0 14px;font-size:17px;line-height:1.5;color:var(--muted)}
+.path ul{margin:0;padding-left:20px;font-size:17px;line-height:1.7}
+.cta{margin-top:80px;background:var(--ink);color:#fff;padding:44px 36px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta b{font-family:var(--head);font-size:clamp(30px,4vw,44px);text-transform:uppercase;line-height:1.05}
+.cta .btn{background:var(--accent)}
+.cta .btn:hover{background:#fff;color:var(--ink)}
+.sitefoot{margin-top:80px;background:var(--ink);color:#C9C8C0;padding:48px 0 32px}
+.sitefoot .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:32px}
+.sitefoot .logo{color:#fff}
+.sitefoot h4{font-family:var(--head);text-transform:uppercase;font-size:16px;letter-spacing:.06em;color:#fff;margin:0 0 12px}
+.sitefoot a{display:block;color:#C9C8C0;text-decoration:none;margin-bottom:8px;font-size:15px}
+.sitefoot a:hover{color:var(--accent)}
+.sitefoot p{margin:10px 0 0;font-size:15px;line-height:1.5;max-width:320px}
+.sitefoot .copy{margin-top:32px;padding-top:20px;border-top:1px solid #3A3A36;font-size:13px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.sitefoot .todo{color:#111}
+@media (max-width:820px){.how,.paths{grid-template-columns:1fr}.sitefoot .cols{grid-template-columns:1fr 1fr}}
+
+/* аккаунт ученика */
+.acc-grid{margin-top:28px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start}
+.acc-menu{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.acc-menu button{width:100%;text-align:left;font:700 15px var(--body);background:#fff;border:2px solid transparent;padding:13px 14px;cursor:pointer;color:var(--ink)}
+.acc-menu button[aria-current="page"]{border-color:var(--accent)}
+.acc-menu button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.panel h2{margin-top:0}
+.panel .card{margin-bottom:20px}
+.form2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;max-width:640px}
+.form2 .wide{grid-column:1/-1}
+.check{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;font-size:16px}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent)}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:8px 16px;font-size:17px}
+.kv dt{color:var(--soft)}.kv dd{margin:0;font-weight:600}
+@media (max-width:820px){.acc-grid{grid-template-columns:1fr}.form2{grid-template-columns:1fr}.kv{grid-template-columns:1fr}}

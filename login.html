@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вход: Offcourse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="logo" href="/">Offcourse</a>
+  <nav class="nav">
+    <a href="index.html#professii">Профессии</a>
+    <a href="index.html#navyki">Навыки</a>
+    <a href="about.html">О платформе</a>
+    <a href="pricing.html">Тарифы</a>
+    <a href="#">Войти</a>
+    <a class="btn accent" href="#">Начать учиться</a>
+  </nav>
+</header>
+<main class="wrap page">
+<h1>Вход</h1>
+<div class="auth">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-in" aria-selected="true">Войти</button>
+    <button type="button" role="tab" id="tab-up" aria-selected="false">Регистрация</button>
+  </div>
+  <form id="form" novalidate>
+    <label class="field hidden" id="f-name"><span>Имя</span><input type="text" autocomplete="name"></label>
+    <label class="field hidden" id="f-phone"><span>Телефон</span><input type="tel" autocomplete="tel" placeholder="+7"></label>
+    <label class="field"><span>Почта</span><input type="email" autocomplete="email" required></label>
+    <label class="field"><span>Пароль</span><input type="password" autocomplete="current-password" required></label>
+    <button class="btn" type="submit" id="go">Войти</button>
+    <p class="note"><span class="todo">[вход пока не подключён к серверу]</span></p>
+  </form>
+</div>
+<script>
+var up=false;
+function mode(v){
+  up=v;
+  document.getElementById('tab-in').setAttribute('aria-selected',String(!v));
+  document.getElementById('tab-up').setAttribute('aria-selected',String(v));
+  document.getElementById('f-name').classList.toggle('hidden',!v);
+  document.getElementById('f-phone').classList.toggle('hidden',!v);
+  document.getElementById('go').textContent=v?'Создать кабинет':'Войти';
+}
+document.getElementById('tab-in').onclick=function(){mode(false)};
+document.getElementById('tab-up').onclick=function(){mode(true)};
+document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();});
+</script>
+</main><footer class="sitefoot">
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="logo" href="index.html" style="margin:0">Offcourse</a><p>Обучение ремёслам, которые делают руками. Профессии целиком и отдельные навыки.</p></div>
+      <div><h4>Платформа</h4><a href="index.html#professii">Профессии</a><a href="index.html#navyki">Навыки</a><a href="about.html">О платформе</a><a href="pricing.html">Тарифы</a></div>
+      <div><h4>Аккаунт</h4><a href="login.html">Войти</a><a href="login.html">Регистрация</a><a href="cabinet.html">Мой кабинет</a></div>
+      <div><h4>Контакты</h4><a href="#"><span class="todo">[почта]</span></a><a href="#"><span class="todo">[телефон]</span></a><a href="#"><span class="todo">[адрес и реквизиты]</span></a></div>
+    </div>
+    <div class="copy"><span>© 2026 Offcourse</span><span><a style="display:inline;margin:0 16px 0 0" href="privacy.html">Политика конфиденциальности</a><a style="display:inline;margin:0" href="terms.html">Пользовательское соглашение</a></span></div>
+  </div>
+</footer>
+
+</body>
+</html>

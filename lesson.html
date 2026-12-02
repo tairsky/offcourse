@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Занятие: Offcourse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="logo" href="/">Offcourse</a>
+  <nav class="nav">
+    <a href="index.html#professii">Профессии</a>
+    <a href="index.html#navyki">Навыки</a>
+    <a href="about.html">О платформе</a>
+    <a href="pricing.html">Тарифы</a>
+    <a href="login.html">Войти</a>
+    <a class="btn accent" href="#">Начать учиться</a>
+  </nav>
+</header>
+<main class="wrap page lesson">
+<div class="crumbs"><a href="index.html#navyki">Навыки</a> / <span class="todo">[профессия или раздел]</span></div>
+<h1>Поменять сифон на кухне</h1>
+<div class="lesson-grid">
+  <ol class="toc" id="toc" aria-label="Шаги занятия"></ol>
+  <section aria-live="polite">
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <div class="video" id="video"><span>Здесь видео шага</span></div>
+    <div class="stepno" id="stepno"></div>
+    <h2 id="title"></h2>
+    <p id="text"></p>
+    <div class="actions">
+      <button class="btn line" id="prev" type="button">Назад</button>
+      <button class="btn" id="next" type="button">Готово, дальше</button>
+    </div>
+  </section>
+</div>
+<script>
+/* Шаги временные: название, текст и видео задаёт автор. */
+var STEPS=[
+ {t:"Что понадобится",x:"[короткий текст шага: инструменты и материалы]"},
+ {t:"Подготовка",x:"[короткий текст шага]"},
+ {t:"Снимаем старый сифон",x:"[короткий текст шага]"},
+ {t:"Ставим новый сифон",x:"[короткий текст шага]"},
+ {t:"Проверяем, что не течёт",x:"[короткий текст шага]"}
+];
+var cur=0,done={};
+var toc=document.getElementById('toc');
+STEPS.forEach(function(s,i){
+  var li=document.createElement('li'),b=document.createElement('button');
+  b.type='button';b.textContent=(i+1)+'. '+s.t;
+  b.addEventListener('click',function(){cur=i;draw();});
+  li.appendChild(b);toc.appendChild(li);
+});
+function draw(){
+  var s=STEPS[cur],bs=toc.querySelectorAll('button');
+  bs.forEach(function(b,i){
+    if(i===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+    b.classList.toggle('done',!!done[i]);
+  });
+  document.getElementById('stepno').textContent='ШАГ '+(cur+1)+' ИЗ '+STEPS.length;
+  document.getElementById('title').textContent=s.t;
+  document.getElementById('text').textContent=s.x;
+  document.getElementById('bar').style.width=(Object.keys(done).length/STEPS.length*100)+'%';
+  document.getElementById('prev').disabled=cur===0;
+  document.getElementById('next').textContent=cur===STEPS.length-1?'Закончить занятие':'Готово, дальше';
+}
+document.getElementById('prev').addEventListener('click',function(){if(cur>0){cur--;draw();}});
+document.getElementById('next').addEventListener('click',function(){
+  done[cur]=true;
+  if(cur<STEPS.length-1)cur++;
+  draw();
+});
+draw();
+</script>
+</main><footer class="sitefoot">
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="logo" href="index.html" style="margin:0">Offcourse</a><p>Обучение ремёслам, которые делают руками. Профессии целиком и отдельные навыки.</p></div>
+      <div><h4>Платформа</h4><a href="index.html#professii">Профессии</a><a href="index.html#navyki">Навыки</a><a href="about.html">О платформе</a><a href="pricing.html">Тарифы</a></div>
+      <div><h4>Аккаунт</h4><a href="login.html">Войти</a><a href="login.html">Регистрация</a><a href="cabinet.html">Мой кабинет</a></div>
+      <div><h4>Контакты</h4><a href="#"><span class="todo">[почта]</span></a><a href="#"><span class="todo">[телефон]</span></a><a href="#"><span class="todo">[адрес и реквизиты]</span></a></div>
+    </div>
+    <div class="copy"><span>© 2026 Offcourse</span><span><a style="display:inline;margin:0 16px 0 0" href="privacy.html">Политика конфиденциальности</a><a style="display:inline;margin:0" href="terms.html">Пользовательское соглашение</a></span></div>
+  </div>
+</footer>
+
+</body>
+</html>
