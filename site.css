@@ -208,3 +208,7 @@ button.btn.line{border-color:var(--navy)}
 .card.hot .todo{color:var(--ink)}
 .card.hot a{color:var(--lemon)}
 .card.hot .prog{background:rgba(255,255,255,.25)}
+
+.sitefoot .addr{display:block;color:#C9C8C0;font-size:15px;margin-bottom:8px}
+.sitefoot a small{font-size:12px;opacity:.7}
+.sec .sub,.lead{text-wrap:pretty}
