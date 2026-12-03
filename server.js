@@ -167,7 +167,7 @@ async function api(req, res, p) {
 const HTML = "text/html; charset=utf-8";
 const STATIC = { "/": ["index.html", HTML], "/site.css": ["site.css", "text/css; charset=utf-8"] };
 ["index", "about", "pricing", "privacy", "terms", "pay-result", "login", "cabinet", "lesson"].forEach(n => { STATIC["/" + n + ".html"] = [n + ".html", HTML]; });
-["hero.mp4:video/mp4", "hero.jpg:image/jpeg", "shveya.jpg:image/jpeg"].forEach(m => { const [n, type] = m.split(":"); STATIC["/media/" + n] = ["media/" + n, type]; });
+["hero.mp4:video/mp4", "hero.jpg:image/jpeg", "shveya.jpg:image/jpeg", "santehnik.jpg:image/jpeg"].forEach(m => { const [n, type] = m.split(":"); STATIC["/media/" + n] = ["media/" + n, type]; });
 const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'";
 
 http.createServer((req, res) => {
