@@ -26,7 +26,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .tiles{padding-top:48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .tile{aspect-ratio:3/4;background:var(--tile) repeating-linear-gradient(135deg,rgba(17,17,17,.06) 0 2px,transparent 2px 12px);display:flex;align-items:flex-end;padding:16px;text-decoration:none}
-.tile span{font-family:var(--head);font-size:28px;font-weight:700;background:var(--bg);color:var(--ink);padding:6px 12px}
+.tile span{font-family:var(--head);font-size:18px;font-weight:700;background:var(--bg);color:var(--ink);padding:5px 10px}
 .tile:hover span{background:var(--accent);color:#fff}
 .strip{margin-top:40px;background:var(--accent);color:#fff;padding:26px 30px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .strip b{font-family:var(--head);font-size:30px;font-weight:700;}
@@ -91,7 +91,7 @@ button.btn[disabled]{opacity:.4;cursor:default}
 
 /* главная: разделы */
 .sec{padding-top:80px}
-.sec h2{font-family:var(--head);font-weight:700;font-size:clamp(32px,5vw,52px);margin:0 0 12px;line-height:1.05}
+.sec h2{font-family:var(--head);font-weight:700;font-size:clamp(24px,2.8vw,34px);margin:0 0 12px;line-height:1.05}
 .sec .sub{margin:0 0 28px;max-width:640px;font-size:16px;line-height:1.55;color:var(--muted)}
 .tiles5{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
