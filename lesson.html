@@ -11,7 +11,8 @@
 <body>
 <header class="wrap top">
   <a class="logo" href="/">Offcourse</a>
-  <nav class="nav">
+  <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="sitenav"><span></span><span></span><span></span></button>
+  <nav class="nav" id="sitenav">
     <a href="index.html#napravleniya">Направления</a>
     <a href="index.html#navyki">Навыки</a>
     <a href="about.html">О платформе</a>
@@ -20,6 +21,15 @@
     <a class="btn accent" href="#">Начать учиться</a>
   </nav>
 </header>
+<script>
+(function(){
+  var b=document.querySelector('.burger'),m=document.getElementById('sitenav');
+  function set(o){b.setAttribute('aria-expanded',o);m.classList.toggle('open',o)}
+  b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
+  m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus()}});
+})();
+</script>
 <main class="wrap page lesson">
 <div class="crumbs"><a href="index.html#navyki">Навыки</a> / <span class="todo">[профессия или раздел]</span></div>
 <h1>Поменять сифон на кухне</h1>
