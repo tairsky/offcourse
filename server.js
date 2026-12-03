@@ -167,6 +167,7 @@ async function api(req, res, p) {
 const HTML = "text/html; charset=utf-8";
 const STATIC = { "/": ["index.html", HTML], "/site.css": ["site.css", "text/css; charset=utf-8"] };
 ["index", "about", "pricing", "privacy", "terms", "pay-result", "login", "cabinet", "lesson"].forEach(n => { STATIC["/" + n + ".html"] = [n + ".html", HTML]; });
+["hero.mp4:video/mp4", "hero.jpg:image/jpeg", "shveya.jpg:image/jpeg"].forEach(m => { const [n, type] = m.split(":"); STATIC["/media/" + n] = ["media/" + n, type]; });
 const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'";
 
 http.createServer((req, res) => {
@@ -180,6 +181,16 @@ http.createServer((req, res) => {
   if ((req.method !== "GET" && req.method !== "HEAD") || !s) { res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }); return res.end("Не найдено"); }
   fs.readFile(path.join(ROOT, s[0]), (err, data) => {
     if (err) { res.writeHead(404); return res.end(); }
-    res.writeHead(200, { "Content-Type": s[1], "Cache-Control": "no-cache" }); res.end(req.method === "HEAD" ? undefined : data);
+    const head = { "Content-Type": s[1], "Cache-Control": "no-cache", "Accept-Ranges": "bytes" };
+    let code = 200, body = data;
+    const r = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || ""); // Safari проигрывает видео только по частям
+    if (r && (r[1] || r[2])) {
+      const from = r[1] ? Number(r[1]) : Math.max(0, data.length - Number(r[2]));
+      const to = r[1] && r[2] ? Math.min(Number(r[2]), data.length - 1) : data.length - 1;
+      if (from > to) { res.writeHead(416, { "Content-Range": "bytes */" + data.length }); return res.end(); }
+      code = 206; body = data.subarray(from, to + 1); head["Content-Range"] = "bytes " + from + "-" + to + "/" + data.length;
+    }
+    head["Content-Length"] = body.length;
+    res.writeHead(code, head); res.end(req.method === "HEAD" ? undefined : body);
   });
 }).listen(PORT, HOST, () => console.log("Offcourse: http://" + HOST + ":" + PORT));
