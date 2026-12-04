@@ -234,3 +234,41 @@ video.pic{display:block;width:100%;padding:0;object-fit:cover}
   .nav a:not(.btn){padding:13px 0;border-bottom:1px solid var(--tile)}
   .nav a.btn{margin-top:16px;text-align:center}
 }
+
+/* страница входа: фото слева, форма справа */
+.login{padding-top:32px}
+.login-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--pale);border-radius:28px;overflow:hidden;min-height:640px}
+.login-side{position:relative;background:var(--navy);display:flex;align-items:flex-end}
+.login-side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.login-side::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,24,38,0) 35%,rgba(18,24,38,.88))}
+.login-quote{position:relative;z-index:1;padding:36px;color:#fff}
+.login-quote p{margin:0 0 20px;font-weight:800;font-size:clamp(28px,3.2vw,42px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.login-quote em{font-style:normal;color:var(--lemon)}
+.login-quote ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.login-quote li{padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.16);font-size:14px;font-weight:700}
+.login-main{display:flex;align-items:center;justify-content:center;padding:48px 32px}
+.login .auth{width:100%;max-width:400px}
+.login h1{font-size:clamp(32px,3.6vw,44px)}
+.login-sub{margin:10px 0 0;color:var(--muted);line-height:1.5}
+.login .tabs{gap:4px;margin:26px 0 22px;padding:5px;background:#E4EAF0;border-radius:14px}
+.login .tabs button{border:0;padding:12px;border-radius:10px;color:var(--soft)}
+.login .tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(18,24,38,.1)}
+.login .field label span,.login .field>span{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.login .field input{height:52px;padding:0 16px}
+.login .field input:focus-visible{outline:3px solid rgba(42,74,102,.25);outline-offset:0}
+.login .field.hidden,.login .field small.hidden{display:none}
+.login .field small{display:block;margin-top:6px;font-size:13px;color:var(--soft)}
+.pw{position:relative}
+.login .pw input{padding-right:104px}
+.pw button{position:absolute;right:6px;top:6px;height:40px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--navy);font:700 13px var(--body);cursor:pointer}
+.pw button:focus-visible{outline:3px solid var(--accent)}
+.login #go{width:100%;margin-top:8px}
+.login .note{color:#B83A28;font-weight:600;margin:14px 0 0}
+.login .note:empty{display:none}
+.login+.sitefoot,.login~.sitefoot{margin-top:56px}
+@media (max-width:820px){
+  .login{padding-top:20px}
+  .login-card{grid-template-columns:minmax(0,1fr);min-height:0;background:transparent;border-radius:0}
+  .login-side{display:none}
+  .login-main{padding:8px 0 0}
+}
